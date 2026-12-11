@@ -6,7 +6,7 @@ To back up Authentication and Firestore together see [firebase-backup](https://g
 
 ## Install
 
-Requires Node.js 20+ and `firebase-admin` 12+ (peer dependency).
+Requires Node.js 22.23+ and `firebase-admin` 12+ (peer dependency).
 
 ```bash
 npm install github:danilozano413/firebase-auth-backup firebase-admin
