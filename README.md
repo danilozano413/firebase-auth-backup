@@ -62,15 +62,15 @@ console.log(result.imported, result.withoutPassword, result.errors);
 
 ## Restoring passwords
 
-Firebase can only re-import password hashes if you tell it how they were hashed. Get the parameters of the **source** project in *Firebase console > Authentication > Users > ⋮ > Password hash parameters* and save them as JSON:
+Firebase can only re-import password hashes if you tell it how they were hashed. Get the parameters of the **source** project in _Firebase console > Authentication > Users > ⋮ > Password hash parameters_ and save them as JSON:
 
 ```json
 {
-  "algorithm": "SCRYPT",
-  "key": "base64_signer_key",
-  "saltSeparator": "base64_salt_separator",
-  "rounds": 8,
-  "memoryCost": 14
+    "algorithm": "SCRYPT",
+    "key": "base64_signer_key",
+    "saltSeparator": "base64_salt_separator",
+    "rounds": 8,
+    "memoryCost": 14
 }
 ```
 
@@ -78,13 +78,13 @@ Without `--hash-config`, users are restored with their profile, providers and cu
 
 ## What is restored
 
-| Restored | Not restored |
-| --- | --- |
-| uid, email, phone, display name, photo, disabled, email verified | Multi-factor enrolments |
-| Creation and last sign-in time | Refresh tokens / active sessions |
-| Custom claims | |
-| Federated providers (Google, Apple…) | |
-| Password hash (with `--hash-config`) | |
+| Restored                                                         | Not restored                     |
+| ---------------------------------------------------------------- | -------------------------------- |
+| uid, email, phone, display name, photo, disabled, email verified | Multi-factor enrolments          |
+| Creation and last sign-in time                                   | Refresh tokens / active sessions |
+| Custom claims                                                    |                                  |
+| Federated providers (Google, Apple…)                             |                                  |
+| Password hash (with `--hash-config`)                             |                                  |
 
 Users that already exist with the same uid are overwritten; users that are not in the backup are left untouched.
 
@@ -96,13 +96,13 @@ Backups contain personal data and password hashes. They are written with owner-o
 
 These packages are designed to work together:
 
-| Package | What it does |
-| --- | --- |
-| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export) | Export Authentication users to JSON |
-| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup) | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
-| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON |
-| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`) |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup) | Full project backup and restore (uses all of the above) |
+| Package                                                                                 | What it does                                                                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export)           | Export Authentication users to JSON                                                         |
+| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
+| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
+| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
+| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 

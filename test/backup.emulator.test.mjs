@@ -19,7 +19,13 @@ before(async () => {
     assert.ok(process.env.FIREBASE_AUTH_EMULATOR_HOST, 'run with "npm run test:emulator"');
     dir = await mkdtemp(join(tmpdir(), 'auth-backup-'));
     await wipe();
-    await auth.createUser({ uid: 'ana', email: 'ana@example.com', password: 'secret1', displayName: 'Ana', emailVerified: true });
+    await auth.createUser({
+        uid: 'ana',
+        email: 'ana@example.com',
+        password: 'secret1',
+        displayName: 'Ana',
+        emailVerified: true
+    });
     await auth.createUser({ uid: 'bob', email: 'bob@example.com', password: 'secret2', disabled: true });
     await auth.createUser({ uid: 'phone', phoneNumber: '+34600000000' });
     await auth.setCustomUserClaims('ana', { admin: true });
