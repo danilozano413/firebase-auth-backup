@@ -52,8 +52,8 @@
     },
     "homepage": "https://github.com/danilozano413/firebase-auth-backup#readme",
     "dependencies": {
-        "firebase-auth-export": "github:danilozano413/firebase-auth-export",
-        "firebase-auth-import": "github:danilozano413/firebase-auth-import"
+        "firebase-auth-export": "^1.0.0",
+        "firebase-auth-import": "^1.0.0"
     },
     "peerDependencies": {
         "firebase-admin": ">=12"
