@@ -24,7 +24,11 @@ const DEFAULT_DIR = 'backups';
 
 /** `2024-05-17T09:30:05.123Z` -> `20240517-093005Z`. Sortable and safe in file names. */
 export function backupTimestamp(date = new Date()): string {
-    return date.toISOString().replace(/[-:]/g, '').replace('T', '-').replace(/\.\d+Z$/, 'Z');
+    return date
+        .toISOString()
+        .replace(/[-:]/g, '')
+        .replace('T', '-')
+        .replace(/\.\d+Z$/, 'Z');
 }
 
 const prefix = (scope: string): string => `auth-${scope}-`;

@@ -11,15 +11,23 @@ test('backupTimestamp is sortable and file-name safe', () => {
 
 test('listBackups returns only backups, newest first, optionally by project', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'auth-backup-'));
-    for (const name of ['auth-a-20240101-000000Z.json', 'auth-a-20240301-000000Z.json', 'auth-b-20240201-000000Z.json', 'notes.txt', 'auth-a-latest.json']) {
-        await writeFile(join(dir, name), '{}');
-    }
-    assert.deepEqual((await listBackups(dir)).map((file) => basename(file)), [
+    for (const name of [
+        'auth-a-20240101-000000Z.json',
         'auth-a-20240301-000000Z.json',
         'auth-b-20240201-000000Z.json',
-        'auth-a-20240101-000000Z.json'
-    ]);
-    assert.deepEqual((await listBackups(dir, 'a')).map((file) => basename(file)), ['auth-a-20240301-000000Z.json', 'auth-a-20240101-000000Z.json']);
+        'notes.txt',
+        'auth-a-latest.json'
+    ]) {
+        await writeFile(join(dir, name), '{}');
+    }
+    assert.deepEqual(
+        (await listBackups(dir)).map((file) => basename(file)),
+        ['auth-a-20240301-000000Z.json', 'auth-b-20240201-000000Z.json', 'auth-a-20240101-000000Z.json']
+    );
+    assert.deepEqual(
+        (await listBackups(dir, 'a')).map((file) => basename(file)),
+        ['auth-a-20240301-000000Z.json', 'auth-a-20240101-000000Z.json']
+    );
     assert.deepEqual(await listBackups(join(dir, 'missing')), []);
 });
 
@@ -52,7 +60,13 @@ test('toImportRecord maps an exported user', () => {
 });
 
 test('toImportOptions decodes base64 keys', () => {
-    const { hash } = toImportOptions({ algorithm: 'SCRYPT', key: Buffer.from('k').toString('base64'), saltSeparator: Buffer.from('s').toString('base64'), rounds: 8, memoryCost: 14 });
+    const { hash } = toImportOptions({
+        algorithm: 'SCRYPT',
+        key: Buffer.from('k').toString('base64'),
+        saltSeparator: Buffer.from('s').toString('base64'),
+        rounds: 8,
+        memoryCost: 14
+    });
     assert.equal(hash.algorithm, 'SCRYPT');
     assert.equal(hash.key.toString(), 'k');
     assert.equal(hash.saltSeparator.toString(), 's');
@@ -60,7 +74,10 @@ test('toImportOptions decodes base64 keys', () => {
 });
 
 test('dry run restore reports users that would lose their password', async () => {
-    const data = { meta: { format: 'firebase-auth-export', version: 1, tenantId: null }, users: [user, { ...user, uid: 'u2', providerData: [] }] };
+    const data = {
+        meta: { format: 'firebase-auth-export', version: 1, tenantId: null },
+        users: [user, { ...user, uid: 'u2', providerData: [] }]
+    };
     const result = await restoreAuth(data, { projectId: 'demo-test', dryRun: true });
     assert.deepEqual(result, { users: 2, imported: 2, withoutPassword: 1, errors: [] });
 });

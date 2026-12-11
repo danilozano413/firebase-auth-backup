@@ -1,6 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import type { UserImportOptions, UserImportRecord } from 'firebase-admin/auth';
-import { type AppOptions, type AuthExport, type ExportedUser, assertAuthExport, resolveAuth } from 'firebase-auth-export';
+import {
+    type AppOptions,
+    type AuthExport,
+    type ExportedUser,
+    assertAuthExport,
+    resolveAuth
+} from 'firebase-auth-export';
 
 /**
  * Password hash parameters of the source project, as shown in
@@ -34,7 +40,7 @@ export interface RestoreResult {
     imported: number;
     /** Users restored without their password (no hash config, or no hash in the backup). */
     withoutPassword: number;
-    errors: { uid: string; message: string }[];
+    errors: Array<{ uid: string; message: string }>;
 }
 
 const BATCH_SIZE = 1000;
@@ -46,7 +52,9 @@ const compact = <T extends object>(value: T): T =>
 
 /** Converts an exported user into the record `importUsers` expects. */
 export function toImportRecord(user: ExportedUser, passwords: boolean): UserImportRecord {
-    const providerData = user.providerData.filter((provider) => !IMPLICIT_PROVIDERS.has(provider.providerId)).map(compact);
+    const providerData = user.providerData
+        .filter((provider) => !IMPLICIT_PROVIDERS.has(provider.providerId))
+        .map(compact);
     return compact({
         uid: user.uid,
         email: user.email,
@@ -89,7 +97,8 @@ export async function restoreAuth(data: AuthExport, options: RestoreOptions = {}
         const batch = data.users.slice(index, index + BATCH_SIZE);
         const records = batch.map((user) => toImportRecord(user, options.hash !== undefined));
         result.withoutPassword += records.filter(
-            (record, position) => !record.passwordHash && batch[position].providerData.some((p) => p.providerId === 'password')
+            (record, position) =>
+                !record.passwordHash && batch[position].providerData.some((p) => p.providerId === 'password')
         ).length;
 
         if (options.dryRun) {
