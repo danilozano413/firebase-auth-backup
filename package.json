@@ -1,0 +1,59 @@
+{
+    "name": "firebase-auth-backup",
+    "version": "1.0.0",
+    "description": "Timestamped backups of Firebase Authentication users, with retention and restore. CLI and library.",
+    "type": "module",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "bin": {
+        "firebase-auth-backup": "dist/cli.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "prepare": "npm run build",
+        "test": "npm run build && node --test test/*.unit.test.mjs",
+        "test:emulator": "npm run build && npx -y firebase-tools emulators:exec --only auth --project demo-test \"node --test test/*.emulator.test.mjs\""
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/danilozano413/firebase-auth-backup.git"
+    },
+    "keywords": [
+        "firebase",
+        "auth",
+        "authentication",
+        "users",
+        "backup",
+        "restore",
+        "cli"
+    ],
+    "author": "Daniel Lozano",
+    "license": "Apache-2.0",
+    "bugs": {
+        "url": "https://github.com/danilozano413/firebase-auth-backup/issues"
+    },
+    "homepage": "https://github.com/danilozano413/firebase-auth-backup#readme",
+    "dependencies": {
+        "firebase-auth-export": "github:danilozano413/firebase-auth-export"
+    },
+    "peerDependencies": {
+        "firebase-admin": ">=12"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "firebase-admin": "^13.0.0",
+        "typescript": "^5.9.0"
+    }
+}
